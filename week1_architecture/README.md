@@ -11,26 +11,21 @@ In this module, you will:
 * Inspect physical execution plans with `.explain(mode="simple")` and explore jobs/stages in the Spark UI (`http://localhost:4040`).
 * Shut down sessions safely so local JVM/Python processes do not linger.
 
+
 ## Key Concepts
 
-* **SparkSession:** The single entry point into PySpark functionality. It manages configuration (such as app name, master URL, and SQL settings) and coordinates DataFrame/SQL execution.
-* **Driver vs. Executors:**
-* **Driver:** Runs your main Python program, builds the logical/physical query plan, schedules tasks, and tracks progress.
-* **Executors:** Worker processes that hold data partitions in memory/disk and execute the actual tasks in parallel.
-
-
-* **Transformations vs. Actions (Lazy Evaluation):**
-* **Transformations** (`select`, `filter`, `withColumn`) are lazy—they record what to do next without computing results immediately.
-* **Actions** (`show`, `count`, `collect`, `write`) trigger execution so Spark optimizes the plan and runs jobs.
-
-
-* **Jobs, Stages, and Tasks:**
-* An Action kicks off one or more **Jobs**.
-* Jobs split into **Stages** at shuffle boundaries (where data must be redistributed across partitions).
-* Stages split into **Tasks**, where each task processes one data partition.
-
-
-* **Spark UI (`localhost:4040`):** Available while a `SparkSession` is active—lets you inspect jobs, stages, task durations, and execution plans rather than guessing why code is slow.
+- **SparkSession:** The single entry point into PySpark functionality. It manages configuration (such as app name, master URL, and SQL settings) and coordinates DataFrame/SQL execution.
+- **Driver vs. Executors:**
+    - **Driver:** Runs your main Python program, builds the logical/physical query plan, schedules tasks, and tracks progress.
+    - **Executors:** Worker processes that hold data partitions in memory/disk and execute the actual tasks in parallel.
+- **Transformations vs. Actions (Lazy Evaluation):**
+    - **Transformations** (`select`, `filter`, `withColumn`) are lazy—they record what to do next without computing results immediately.
+    - **Actions** (`show`, `count`, `collect`, `write`) trigger execution so Spark optimizes the plan and runs jobs.
+- **Jobs, Stages, and Tasks:**
+    - An Action kicks off one or more **Jobs**.
+    - Jobs split into **Stages** at shuffle boundaries (where data must be redistributed across partitions).
+    - Stages split into **Tasks**, where each task processes one data partition.
+- **Spark UI (`localhost:4040`):** Available while a `SparkSession` is active—lets you inspect jobs, stages, task durations, and execution plans rather than guessing why code is slow.
 
 ## Files in This Module
 
