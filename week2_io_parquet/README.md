@@ -49,3 +49,20 @@ From the repository root (`pyspark-data-engineering-mastery`):
 
 ```bash
 uv run python week2_io_parquet/main.py
+
+## Windows Troubleshooting
+
+1. **Python worker failed to connect back / Python was not found**
+    - **Cause:** Windows App Execution Aliases (`python.exe` and `python3.exe`) can intercept Python worker calls instead of using your virtual environment's Python executable.
+    - **Fix:**
+        1. Open Windows Settings → Apps → Advanced app settings → App execution aliases.
+        2. Turn Off App Installer (`python.exe` and `python3.exe`).
+        3. Bind `PYSPARK_PYTHON` and `PYSPARK_DRIVER_PYTHON` to `sys.executable` inside `create_spark_session()`.
+2. **`java.lang.UnsatisfiedLinkError: NativeIO$Windows.access0` During File Writes**
+    - **Cause:** Writing files via Spark's Hadoop committer on Windows calls native Windows filesystem routines (`NativeIO$Windows.access0`) that expect compatible `winutils.exe` and `hadoop.dll` binaries (along with required Visual C++ runtime libraries) in `%HADOOP_HOME%\bin` on `PATH`. Mismatched native binaries against newer PySpark/Hadoop builds can still fail during job commit or `_temporary` file cleanup.
+    - **Fix:**
+        - Set `HADOOP_HOME` (for example `C:\hadoop`) and add `%HADOOP_HOME%\bin` to `PATH`, then restart your terminal.
+        - To keep learning schemas, partitions, and DataFrame transformations on Windows without getting stuck on local Hadoop committer errors, keep file writes disabled (commented out in `main.py` or `ENABLE_LOCAL_FILE_WRITES = False` in the notebook).
+3. **Interrupted Jobs or Lingering Processes on Windows**
+    - **Cause:** Canceling or hitting an error mid-write on Windows can occasionally leave partial `_temporary` directories or child processes behind.
+    - **Fix:** Remove any leftover `week2_io_parquet\output` directory (`rmdir /s /q week2_io_parquet\output`) before re-running, and keep `spark.stop()` inside a `finally` block.
