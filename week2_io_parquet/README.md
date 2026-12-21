@@ -23,7 +23,7 @@ By the end of this module, you will be able to:
 - `main.py` — Self-contained CLI script demonstrating explicit schema creation (`StructType` / `StructField`), DataFrame inspection, partition counts, and optional disk I/O.
 - `week2_io_parquet.ipynb` — Interactive Jupyter notebook covering the same concepts step by step, including `.repartition()`, `.coalesce()`, and a toggle for local file writes.
 - `README.md` — Module guide, code walkthrough, and Windows troubleshooting notes.
-- `explicit_schemas_multi_source_ingestion_guide.md` — Standalone guide on applying `StructType` schemas across CSV, JSON, APIs/Kafka, Parquet, and JDBC sources (Bronze → Silver pattern).
+- `explicit_schemas_multi_source_ingestion_guide.md` — Standalone guide on applying `StructType` schemas across CSV, JSON, APIs/Kafka, Parquet, and JDBC sources (Bronze -> Silver pattern).
 
 ## How the Code Works
 
@@ -47,19 +47,19 @@ By the end of this module, you will be able to:
 
 From the repository root (`pyspark-data-engineering-mastery`):
 
-```bash
-uv run python week2_io_parquet/main.py
+    uv run python week2_io_parquet/main.py
+
+Or open `week2_io_parquet/week2_io_parquet.ipynb` in VS Code / Jupyter and run the cells interactively.
 
 ## Windows Troubleshooting
 
 1. **Python worker failed to connect back / Python was not found**
     - **Cause:** Windows App Execution Aliases (`python.exe` and `python3.exe`) can intercept Python worker calls instead of using your virtual environment's Python executable.
     - **Fix:**
-        1. Open Windows Settings → Apps → Advanced app settings → App execution aliases.
-        2. Turn Off App Installer (`python.exe` and `python3.exe`).
-        3. Bind `PYSPARK_PYTHON` and `PYSPARK_DRIVER_PYTHON` to `sys.executable` inside `create_spark_session()`.
-2. **`java.lang.UnsatisfiedLinkError: NativeIO$Windows.access0` During File Writes**
-    - **Cause:** Writing files via Spark's Hadoop committer on Windows calls native Windows filesystem routines (`NativeIO$Windows.access0`) that expect compatible `winutils.exe` and `hadoop.dll` binaries (along with required Visual C++ runtime libraries) in `%HADOOP_HOME%\bin` on `PATH`. Mismatched native binaries against newer PySpark/Hadoop builds can still fail during job commit or `_temporary` file cleanup.
+        - Open Windows Settings -> Apps -> Advanced app settings -> App execution aliases.
+        - Turn Off App Installer (`python.exe` and `python3.exe`).
+        - Bind `PYSPARK_PYTHON` and `PYSPARK_DRIVER_PYTHON` to `sys.executable` inside `create_spark_session()`.
+2. **`java.lang.UnsatisfiedLinkError: NativeIO$Windows.access0` During File Writes** - **Cause:** Writing files via Spark's Hadoop committer on Windows calls native Windows filesystem routines (`NativeIO$Windows.access0`) that expect compatible `winutils.exe` and `hadoop.dll` binaries (along with required Visual C++ runtime libraries) in `%HADOOP_HOME%\bin` on `PATH`. Mismatched native binaries against newer PySpark/Hadoop builds can still fail during job commit or `_temporary` file cleanup.
     - **Fix:**
         - Set `HADOOP_HOME` (for example `C:\hadoop`) and add `%HADOOP_HOME%\bin` to `PATH`, then restart your terminal.
         - To keep learning schemas, partitions, and DataFrame transformations on Windows without getting stuck on local Hadoop committer errors, keep file writes disabled (commented out in `main.py` or `ENABLE_LOCAL_FILE_WRITES = False` in the notebook).
