@@ -1,7 +1,7 @@
 from datetime import date
 import os
 import sys
-from typing import Iterable, Sequence
+from typing import Sequence
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql.types import (
     DateType,
@@ -25,6 +25,8 @@ def create_spark_session(app_name: str = "Week2-IO-Parquet") -> SparkSession:
     return (
         SparkSession.builder.appName(app_name)
         .master("local[*]")
+        .config("spark.driver.host", "127.0.0.1")
+        .config("spark.driver.bindAddress", "127.0.0.1")
         .config("spark.pyspark.python", python_exe)
         .config("spark.pyspark.driver.python", python_exe)
         .config("spark.sql.shuffle.partitions", "4")

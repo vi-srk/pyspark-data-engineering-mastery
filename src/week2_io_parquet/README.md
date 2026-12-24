@@ -47,9 +47,9 @@ By the end of this module, you will be able to:
 
 From the repository root (`pyspark-data-engineering-mastery`):
 
-    uv run python week2_io_parquet/main.py
+    uv run python -m src.week2_io_parquet.main
 
-Or open `week2_io_parquet/week2_io_parquet.ipynb` in VS Code / Jupyter and run the cells interactively.
+Or open `src/week2_io_parquet/week2_io_parquet.ipynb` in VS Code / Jupyter and run the cells interactively.
 
 ## Windows Troubleshooting
 
@@ -65,4 +65,4 @@ Or open `week2_io_parquet/week2_io_parquet.ipynb` in VS Code / Jupyter and run t
         - To keep learning schemas, partitions, and DataFrame transformations on Windows without getting stuck on local Hadoop committer errors, keep file writes disabled (commented out in `main.py` or `ENABLE_LOCAL_FILE_WRITES = False` in the notebook).
 3. **Interrupted Jobs or Lingering Processes on Windows**
     - **Cause:** Canceling or hitting an error mid-write on Windows can occasionally leave partial `_temporary` directories or child processes behind.
-    - **Fix:** Remove any leftover `week2_io_parquet\output` directory (`rmdir /s /q week2_io_parquet\output`) before re-running, and keep `spark.stop()` inside a `finally` block.
+    - **Fix:** Remove any leftover `week2_io_parquet\output` directory (`rmdir /s /q src\week2_io_parquet\output`) before re-running, and keep `spark.stop()` inside a `finally` block.
