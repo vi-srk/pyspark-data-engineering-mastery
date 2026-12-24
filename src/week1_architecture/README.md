@@ -57,14 +57,14 @@ In this module, you will:
 From the repository root (`pyspark-data-engineering-mastery`):
 
 ```bash
-uv run python week1_architecture/main.py
+uv run python -m src.week1_architecture.main
 
 ```
 
 To run the notebook interactively:
 
 ```bash
-uv run jupyter lab week1_architecture/week1_architecture.ipynb
+uv run jupyter lab src/week1_architecture/week1_architecture.ipynb
 
 ```
 
